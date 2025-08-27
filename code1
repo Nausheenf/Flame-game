@@ -1,0 +1,33 @@
+import streamlit as st
+
+# Streamlit input fields for the two names
+s1 = st.text_input("Enter first name:")
+s2 = st.text_input("Enter second name:")
+
+if s1 and s2:
+    # Convert the input names to lists
+    s1 = list(s1.lower().replace(" ", ""))
+    s2 = list(s2.lower().replace(" ", ""))
+
+    # Remove common characters
+    for i in s1[:]:
+        if i in s2:
+            s1.remove(i)
+            s2.remove(i)
+
+    # Count remaining characters
+    n = len(s1) + len(s2)
+    
+    # FLAMES game logic
+    flames = "FLAMES"
+    while len(flames) > 1:
+        i = n % len(flames) - 1
+        if i == -1:
+            flames = flames[:len(flames) - 1]
+        else:
+            flames = flames[i + 1:] + flames[:i]
+
+    # Output the results
+    st.write(f"Remaining characters in first name: {''.join(s1)}")
+    st.write(f"Remaining characters in second name: {''.join(s2)}")
+    st.write(f"Relationship: {flames}")
